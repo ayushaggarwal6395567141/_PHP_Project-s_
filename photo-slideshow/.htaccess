@@ -1,0 +1,9 @@
+# For XAMPP/Apache when the whole folder sits in htdocs: only public/ is reachable.
+Options -Indexes
+<FilesMatch "^\.env">
+  Require all denied
+</FilesMatch>
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^(?!public/|index\.php$|$).* - [F]
+</IfModule>
